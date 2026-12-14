@@ -4,7 +4,7 @@ A FastAPI web app where users register, log in, and manage their own calculation
 
 ## Docker Hub
 
-Image: https://hub.docker.com/r/YOUR_DOCKERHUB_USERNAME/assignment14
+Image: https://hub.docker.com/repository/docker/akankshas13/601_finalproject/general
 
 ```bash
 docker pull akankshas13/601_finalproject
