@@ -7,6 +7,7 @@ from app.models.calculation import (
     Subtraction,
     Multiplication,
     Division,
+    Exponentiation, Modulus
 )
 
 # Helper function to create a dummy user_id for testing.
@@ -122,7 +123,7 @@ def test_calculation_factory_invalid_type():
     """
     with pytest.raises(ValueError, match="Unsupported calculation type"):
         Calculation.create(
-            calculation_type='modulus',  # unsupported type
+            calculation_type='square_root',
             user_id=dummy_user_id(),
             inputs=[10, 3],
         )
@@ -150,3 +151,19 @@ def test_invalid_inputs_for_division():
     division = Division(user_id=dummy_user_id(), inputs=[10])
     with pytest.raises(ValueError, match="Inputs must be a list with at least two numbers."):
         division.get_result()
+
+def test_calculation_factory_exponentiation():
+    calc = Calculation.create(
+        calculation_type='exponentiation',
+        user_id=dummy_user_id(),
+        inputs=[2, 3],
+    )
+    assert calc.get_result() == 8
+
+def test_calculation_factory_modulus():
+    calc = Calculation.create(
+        calculation_type='modulus',
+        user_id=dummy_user_id(),
+        inputs=[10, 3],
+    )
+    assert calc.get_result() == 1
