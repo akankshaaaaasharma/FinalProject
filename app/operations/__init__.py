@@ -118,3 +118,22 @@ def divide(a: Number, b: Number) -> float:
     # Perform division of a by b and return the result as a float
     result = a / b
     return result
+
+##Adding feature one: user name and password change.
+def power(a: Number, b: Number) -> Number:
+    """Raise a to the power of b."""
+    try:
+        result = a ** b
+    except ZeroDivisionError:
+        raise ValueError("Cannot raise zero to a negative power!")
+    except OverflowError:
+        raise ValueError("Result is too large!")
+    if isinstance(result, complex):
+        raise ValueError("Result is not a real number!")
+    return result
+
+def modulus(a: Number, b: Number) -> Number:
+    """Return the remainder of a divided by b."""
+    if b == 0:
+        raise ValueError("Cannot take modulus by zero!")
+    return a % b
