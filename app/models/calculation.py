@@ -83,7 +83,7 @@ class AbstractCalculation:
             'subtraction': Subtraction,
             'multiplication': Multiplication,
             'division': Division,
-            'power': Power,
+            'exponentiation': Exponentiation,
             'modulus': Modulus,
         }
         calculation_class = calculation_classes.get(calculation_type.lower())
