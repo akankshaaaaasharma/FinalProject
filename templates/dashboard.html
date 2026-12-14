@@ -54,6 +54,8 @@
           <option value="subtraction">Subtraction</option>
           <option value="multiplication">Multiplication</option>
           <option value="division">Division</option>
+          <option value="exponentiation">Exponentiation</option>
+          <option value="modulus">Modulus</option>
         </select>
       </div>
       <!-- Inputs -->
@@ -452,6 +454,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         const errorData = await response.json();
+        let msg = errorData.detail;
+        if (Array.isArray(msg)) msg = msg.map(d => d.msg).join('; ');
         throw new Error(errorData.detail || 'Failed to create calculation');
       }
       
